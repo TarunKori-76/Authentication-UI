@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Authentication</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <main class="page">
+
+    <section class="auth-card">
+
+      <div class="head">
+        <h1 id="title">Sign in</h1>
+        <p id="subtitle">Enter your details to continue.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabLogin">Login</button>
+        <button class="tab" id="tabRegister">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="form active" id="loginForm" autocomplete="off">
+
+        <div class="field">
+          <label>Email</label>
+          <input type="text" id="loginEmail" placeholder="you@example.com"/>
+          <small class="error" id="loginEmailErr"></small>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter password"/>
+            <button type="button" class="toggle" data-eye="loginPassword">Show</button>
+          </div>
+          <small class="error" id="loginPasswordErr"></small>
+        </div>
+
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" id="rememberMe"/>
+            <span>Remember me</span>
+          </label>
+
+          <button type="button" class="link" id="fillDemoBtn">Use Demo</button>
+        </div>
+
+        <button class="btn primary" type="submit">Login</button>
+
+        <p class="hint">
+          Demo: <b>demo@classic.com</b> / <b>demo1234</b>
+        </p>
+      </form>
+
+      <!-- REGISTER -->
+      <form class="form" id="registerForm" autocomplete="off">
+
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Your name"/>
+          <small class="error" id="regNameErr"></small>
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="text" id="regEmail" placeholder="you@example.com"/>
+          <small class="error" id="regEmailErr"></small>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="regPassword" placeholder="Min 8 chars + 1 number"/>
+            <button type="button" class="toggle" data-eye="regPassword">Show</button>
+          </div>
+          <small class="error" id="regPasswordErr"></small>
+        </div>
+
+        <div class="field">
+          <label>Confirm Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="regConfirm" placeholder="Re-type password"/>
+            <button type="button" class="toggle" data-eye="regConfirm">Show</button>
+          </div>
+          <small class="error" id="regConfirmErr"></small>
+        </div>
+
+        <button class="btn primary" type="submit">Create Account</button>
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success" id="successView" style="display:none;">
+        <div class="success-icon">✓</div>
+        <h2>Logged in</h2>
+        <p id="welcomeText">Welcome!</p>
+
+        <div class="success-actions">
+          <button class="btn primary" id="logoutBtn">Logout</button>
+          <button class="btn light" id="clearDataBtn">Clear Local Data</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
